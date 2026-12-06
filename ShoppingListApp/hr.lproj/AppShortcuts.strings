@@ -1,0 +1,16 @@
+/* Siri phrases. Each must name ${applicationName}. */
+"Add to ${applicationName}" = "Dodaj u ${applicationName}";
+"Add items to ${applicationName}" = "Dodaj artikle u ${applicationName}";
+"Add something to ${list} in ${applicationName}" = "Dodaj nešto na ${list} u ${applicationName}";
+"Check off ${item} in ${applicationName}" = "Označi ${item} u ${applicationName}";
+"Check off an item in ${applicationName}" = "Označi artikl u ${applicationName}";
+"Remove ${item} from ${applicationName}" = "Ukloni ${item} iz ${applicationName}";
+"Remove an item from ${applicationName}" = "Ukloni artikl iz ${applicationName}";
+"Change ${item} in ${applicationName}" = "Promijeni ${item} u ${applicationName}";
+"Change an item in ${applicationName}" = "Promijeni artikl u ${applicationName}";
+"What's on my ${applicationName}" = "Što je na mom ${applicationName}";
+"What's on ${list} in ${applicationName}" = "Što je na ${list} u ${applicationName}";
+"Open ${list} in ${applicationName}" = "Otvori ${list} u ${applicationName}";
+"Create a list in ${applicationName}" = "Izradi popis u ${applicationName}";
+"Rename ${list} in ${applicationName}" = "Preimenuj ${list} u ${applicationName}";
+"Delete ${list} in ${applicationName}" = "Izbriši ${list} u ${applicationName}";

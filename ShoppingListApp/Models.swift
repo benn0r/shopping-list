@@ -3,7 +3,7 @@ import Foundation
 enum ListViewMode: String, Codable, CaseIterable, Sendable { case list, tiles }
 enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
   // Ordered by native name, as shown in the picker.
-  case automatic, da, de, en, es, fr, it, nl, nb, pl, pt
+  case automatic, da, de, en, es, fr, hr, it, nl, nb, pl, pt
   case ptBR = "pt-BR"
   case fi, sv, ja
   var id: String { rawValue }
@@ -16,6 +16,7 @@ enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
     case .en: "English"
     case .es: "Español"
     case .fr: "Français"
+    case .hr: "Hrvatski"
     case .it: "Italiano"
     case .nl: "Nederlands"
     case .nb: "Norsk"
@@ -29,7 +30,7 @@ enum AppLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
   }
 }
 enum ProductLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
-  case automatic, da, de, en, es, fr, it, nl, nb, pl, pt, fi, sv, ja
+  case automatic, da, de, en, es, fr, hr, it, nl, nb, pl, pt, fi, sv, ja
   var id: String { rawValue }
   var title: String {
     switch self {
@@ -39,6 +40,7 @@ enum ProductLanguage: String, Codable, CaseIterable, Identifiable, Sendable {
     case .en: "English"
     case .es: "Spanish"
     case .fr: "French"
+    case .hr: "Croatian"
     case .it: "Italian"
     case .nl: "Dutch"
     case .nb: "Norwegian"

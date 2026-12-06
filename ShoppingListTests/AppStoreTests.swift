@@ -53,14 +53,14 @@ final class AppStoreTests: XCTestCase {
   func testLookupPreferencesAndCustomBarcodesPersist() async {
     let store = AppStore(storageURL: fileURL)
     store.lookupPreferences = ProductLookupPreferences(language: .fr, labelStyle: .exact)
-    store.appLanguage = .ptBR
+    store.appLanguage = .hr
     store.saveCustomBarcode(barcode: "7612345678901", label: "Special Bread")
     await store.flushPersistence()
 
     let reloaded = AppStore(storageURL: fileURL)
     XCTAssertEqual(reloaded.lookupPreferences.language, .fr)
     XCTAssertEqual(reloaded.lookupPreferences.labelStyle, .exact)
-    XCTAssertEqual(reloaded.appLanguage, .ptBR)
+    XCTAssertEqual(reloaded.appLanguage, .hr)
     XCTAssertEqual(
       reloaded.customBarcodes, [CustomBarcode(barcode: "7612345678901", label: "Special Bread")])
   }
@@ -76,7 +76,7 @@ final class AppStoreTests: XCTestCase {
   func testAutomaticProductLanguageFollowsAppLanguage() {
     let lookup = ProductLookup()
     XCTAssertEqual(lookup.resolvedLanguage(.automatic, appLanguage: .ja), "ja")
-    XCTAssertEqual(lookup.resolvedLanguage(.automatic, appLanguage: .ptBR), "pt")
+    XCTAssertEqual(lookup.resolvedLanguage(.automatic, appLanguage: .hr), "hr")
     XCTAssertEqual(lookup.resolvedLanguage(.automatic, appLanguage: .nb), "nb")
     XCTAssertEqual(lookup.resolvedLanguage(.sv, appLanguage: .ja), "sv")
   }
@@ -523,11 +523,12 @@ final class AppStoreTests: XCTestCase {
   }
 
   func testModelTitlesAndProviderErrorsAreStable() {
-    XCTAssertEqual(AppLanguage.allCases.map(\.title).count, 15)
+    XCTAssertEqual(AppLanguage.allCases.map(\.title).count, 16)
     XCTAssertEqual(
       ProductLanguage.allCases.map(\.title),
       [
-        "Automatic", "Danish", "German", "English", "Spanish", "French", "Italian", "Dutch",
+        "Automatic", "Danish", "German", "English", "Spanish", "French", "Croatian", "Italian",
+        "Dutch",
         "Norwegian", "Polish", "Portuguese", "Finnish", "Swedish", "Japanese",
       ])
     XCTAssertEqual(
