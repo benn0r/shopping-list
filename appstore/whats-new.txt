@@ -1,2 +1,2 @@
-• One-Tap Shopping: tap an item to check it off, hold it for details. Changed your mind? Tap Undo.
-• Product names in your language: scanned products now show their names in all 13 app languages.
+• Siri and Shortcuts: add, check off, change and remove items, read out a list, and create, rename or delete lists by voice.
+• Now also in Croatian.

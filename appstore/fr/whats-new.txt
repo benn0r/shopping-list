@@ -1,2 +1,2 @@
-• Courses en un geste : touchez un article pour le cocher, maintenez-le pour les détails. Changé d’avis ? Touchez Annuler.
-• Noms de produits dans votre langue : les produits scannés s’affichent désormais dans les 13 langues de l’app.
+• Siri et Raccourcis : ajoutez, cochez, modifiez et retirez des articles, faites lire une liste, et créez, renommez ou supprimez des listes à la voix.
+• Désormais aussi en croate.

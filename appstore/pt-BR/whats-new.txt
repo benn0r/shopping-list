@@ -1,2 +1,2 @@
-• Compras com um toque: toque em um item para marcá-lo e segure para ver os detalhes. Mudou de ideia? Toque em Desfazer.
-• Nomes de produtos no seu idioma: os produtos escaneados agora mostram o nome nos 13 idiomas do app.
+• Siri e Atalhos: adicione, marque, altere e remova itens, ouça uma lista e crie, renomeie ou apague listas por voz.
+• Agora também em croata.

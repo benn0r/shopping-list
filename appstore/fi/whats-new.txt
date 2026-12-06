@@ -1,2 +1,2 @@
-• Ostokset yhdellä napautuksella: napauta tuotetta merkitäksesi sen, pidä painettuna nähdäksesi tiedot. Muutitko mielesi? Napauta Kumoa.
-• Tuotenimet omalla kielelläsi: skannatut tuotteet näyttävät nyt nimensä kaikilla sovelluksen 13 kielellä.
+• Siri ja Pikakomennot: lisää, kuittaa, muuta ja poista tuotteita, kuuntele lista ja luo, nimeä uudelleen tai poista listoja äänellä.
+• Nyt myös kroatiaksi.

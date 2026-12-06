@@ -1,2 +1,2 @@
-• Handla med ett tryck: tryck på en vara för att bocka av den, håll in för detaljer. Ångrar du dig? Tryck på Ångra.
-• Produktnamn på ditt språk: skannade produkter visar nu sitt namn på alla appens 13 språk.
+• Siri och Genvägar: lägg till, bocka av, ändra och ta bort varor, få en lista uppläst och skapa, byt namn på eller radera listor med rösten.
+• Nu även på kroatiska.
