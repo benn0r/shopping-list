@@ -1,0 +1,29 @@
+appId: ch.benn0r.shoppinglist
+---
+# First launch offline, add items, check one off with a tap and undo it.
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "mode-offline"
+- tapOn:
+    id: "mode-continue"
+- tapOn:
+    id: "add-item-field"
+- inputText: "Milk"
+- pressKey: Enter
+- inputText: "Apples"
+- pressKey: Enter
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Dairy & Eggs"
+    timeout: 5000
+- assertVisible: "Fruits & Vegetables"
+- tapOn: "Milk"
+- assertVisible:
+    id: "check-off-banner"
+- assertNotVisible: "Dairy & Eggs"
+- tapOn:
+    id: "undo-check-off"
+- extendedWaitUntil:
+    visible: "Milk"
+    timeout: 5000

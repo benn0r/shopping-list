@@ -74,6 +74,12 @@ http.createServer(async (req, res) => {
     if (value.identityToken !== 'mock-identity-token') return json(res, { error: 'unauthorized', message: 'Invalid Apple identity token.' }, 401);
     return json(res, { token: 'slt_cloud_mock', user: { id: 'cloud-user', name: value.givenName ?? null } });
   }
+  if (url.pathname === '/api/v1/auth/google' && req.method === 'POST') {
+    // The Android app signs in with Google; the mock accepts the debug build's fixed token only.
+    const value = JSON.parse(await body(req));
+    if (value.idToken !== 'mock-id-token') return json(res, { error: 'unauthorized', message: 'Invalid Google ID token.' }, 401);
+    return json(res, { token: 'slt_cloud_mock', user: { id: 'cloud-user', name: value.givenName ?? null } });
+  }
   if (url.pathname.startsWith('/api/v1/')) {
     if (!['Bearer slt_mock', 'Bearer slt_cloud_mock', 'Bearer slt_cloud_sam'].includes(req.headers.authorization)) return json(res, { error: 'unauthorized', message: 'Invalid API token.' }, 401);
     const serverItem = (item) => {

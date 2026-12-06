@@ -1,0 +1,38 @@
+appId: ch.benn0r.shoppinglist
+---
+# Online with the mock Cloud (the emulator reaches this Mac as 10.0.2.2): a local item moves to Cloud.
+- launchApp:
+    clearState: true
+    arguments:
+      mockGoogleSignIn: "true"
+      cloudServerURL: "http://10.0.2.2:8787"
+- tapOn:
+    id: "mode-online"
+- tapOn:
+    id: "continue-with-google"
+- extendedWaitUntil:
+    visible:
+      id: "add-item-field"
+    timeout: 10000
+- tapOn:
+    id: "tab-settings"
+- scrollUntilVisible:
+    element:
+      id: "cloud-account-name"
+- assertVisible: "Alex"
+# The mock household and its members.
+- scrollUntilVisible:
+    element:
+      id: "household-name"
+- assertVisible:
+    id: "invite-member"
+- scrollUntilVisible:
+    element:
+      id: "cloud-sign-out"
+    direction: UP
+- tapOn:
+    id: "cloud-sign-out"
+- tapOn: "Sign Out"
+- scrollUntilVisible:
+    element:
+      id: "storage-mode"

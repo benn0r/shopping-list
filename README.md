@@ -18,6 +18,27 @@ can synchronize individual lists without changing the core app.
 - `mocks/`: the local provider server both apps' end-to-end tests use.
 - `.env` (not committed, see `.env.example`) stays at the repository root for both apps.
 
+## Android
+
+The Android app in `android/` is a Kotlin and Jetpack Compose port of the iPhone app with the same
+screens and features: lists by aisle, barcode scanning (CameraX and ML Kit), one-tap shopping,
+shopping trips, Bring, Mealie, Shopping List Server and Shopping List Cloud with live updates and
+households. It needs Android 10 or newer. Shopping List Cloud accounts use Google sign-in on Android.
+
+- Requirements: a JDK (`brew install openjdk`), the Android SDK (`brew install --cask
+  android-commandlinetools`, then `sdkmanager "platforms;android-37.2" "build-tools;36.0.0"
+  "platform-tools"`), and Maestro for end-to-end tests.
+- `python3 android/scripts/generate.py` regenerates the Android translations, grocery catalogs and
+  demo data from the Apple app (`apple/ShoppingListApp`), so both apps share one source of truth.
+  Android-only texts live in `android/l10n/android.json`.
+
+```bash
+cd android
+./gradlew testDebugUnitTest   # Unit tests
+./gradlew installDebug        # Build and install on a connected device or emulator
+bash scripts/run-e2e.sh       # Mock providers, emulator and every Maestro flow
+```
+
 ## Screenshots
 
 | Shopping list | Barcode scanner |

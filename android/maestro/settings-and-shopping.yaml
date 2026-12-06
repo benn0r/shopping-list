@@ -1,0 +1,65 @@
+appId: ch.benn0r.shoppinglist
+---
+# A store and a second list from Settings, item details with one-tap off, and a shopping trip.
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "mode-offline"
+- tapOn:
+    id: "mode-continue"
+- tapOn:
+    id: "add-item-field"
+- inputText: "Bread"
+- pressKey: Enter
+- hideKeyboard
+- tapOn:
+    id: "tab-settings"
+- tapOn:
+    id: "one-tap-shopping"
+- scrollUntilVisible:
+    element:
+      id: "add-store-button"
+- tapOn:
+    id: "add-store-button"
+- tapOn:
+    id: "store-name-field"
+- inputText: "Market"
+- tapOn:
+    id: "save-store-button"
+- assertVisible: "Market"
+- scrollUntilVisible:
+    element:
+      id: "add-list-button"
+    direction: UP
+- tapOn:
+    id: "add-list-button"
+- tapOn:
+    id: "list-name-field"
+- inputText: "Weekend"
+- tapOn:
+    id: "save-list-button"
+- assertVisible: "Weekend"
+# With one-tap off, a tap opens the details.
+- tapOn:
+    id: "tab-list"
+- tapOn: "Bread"
+- assertVisible: "Category"
+- assertVisible: "Bakery"
+- pressKey: Back
+# Shopping: buy the bread and finish.
+- tapOn:
+    id: "tab-shopping"
+- tapOn:
+    id: "start-shopping-button"
+- assertVisible: "Market"
+- tapOn: "Bread"
+- assertVisible: "Purchased Items"
+- scrollUntilVisible:
+    element:
+      id: "finish-shopping-button"
+- tapOn:
+    id: "finish-shopping-button"
+- extendedWaitUntil:
+    visible:
+      id: "shopping-history-row"
+    timeout: 5000

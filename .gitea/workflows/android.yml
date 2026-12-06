@@ -1,0 +1,59 @@
+name: Android CI
+on:
+  push:
+    paths:
+      - "android/**"
+      - "assets/**"
+      - "mocks/**"
+      # The Android translations, catalogs and demo data are generated from these.
+      - "apple/ShoppingListApp/**"
+      - "apple/scripts/l10n/**"
+      - ".gitea/workflows/android.yml"
+  pull_request:
+    paths:
+      - "android/**"
+      - "assets/**"
+      - "mocks/**"
+      - "apple/ShoppingListApp/**"
+      - "apple/scripts/l10n/**"
+      - ".gitea/workflows/android.yml"
+
+concurrency:
+  group: ${{ gitea.workflow }}-${{ gitea.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: android
+
+env:
+  # The runner executes on the host Mac: its Homebrew JDK and Android SDK.
+  JAVA_HOME: /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+  ANDROID_HOME: /opt/homebrew/share/android-commandlinetools
+
+jobs:
+  build:
+    runs-on: macos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generated translations and catalogs are up to date
+        run: python3 scripts/generate.py && git diff --exit-code -- .
+      - run: ./gradlew testDebugUnitTest assembleDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  test-e2e:
+    needs: build
+    runs-on: macos
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Maestro
+        run: command -v maestro || brew install maestro
+      - run: bash scripts/run-e2e.sh

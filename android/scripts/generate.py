@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Generates the Android app's translations and grocery catalogs from the Apple app, so both apps
+share one source of truth. Run from anywhere:  python3 android/scripts/generate.py
+
+- apple/ShoppingListApp/<lang>.lproj/Localizable.strings → app/src/main/res/values-<lang>/strings.xml
+  ("iPhone" becomes the word for a phone in each language; android/l10n/android.json adds the
+  Android-only texts, such as Google sign-in).
+- apple/ShoppingListApp/Grocery{Category,Icon}Catalog.swift → catalog/*Data.kt
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+APPLE = ROOT / "apple/ShoppingListApp"
+ANDROID = ROOT / "android"
+RES = ANDROID / "app/src/main/res"
+KOTLIN = ANDROID / "app/src/main/java/ch/benn0r/shoppinglist/catalog"
+
+# lproj folder → Android resource qualifier
+LANGUAGES = {
+    "de": "de", "fr": "fr", "it": "it", "es": "es", "nl": "nl", "pt": "pt", "pt-BR": "pt-rBR",
+    "sv": "sv", "da": "da", "nb": "nb", "fi": "fi", "ja": "ja", "pl": "pl", "hr": "hr",
+}
+
+# "iPhone" → a phone, in each language's grammar (longer forms first).
+PHONE = {
+    "en": [("iPhone", "phone")],
+    "de": [("iPhone", "Handy")],
+    "fr": [("cet iPhone", "ce téléphone"), ("iPhone", "téléphone")],
+    "it": [("iPhone", "telefono")],
+    "es": [("iPhone", "teléfono")],
+    "nl": [("iPhone", "telefoon")],
+    "pt": [("iPhone", "telemóvel")],
+    "pt-BR": [("iPhone", "celular")],
+    "sv": [("iPhonen", "telefonen"), ("iPhone", "telefon")],
+    "da": [("iPhone", "telefon")],
+    "nb": [("iPhonen", "telefonen"), ("iPhone", "telefon")],
+    "fi": [("iPhoneen", "puhelimeen"), ("iPhonessa", "puhelimessa"), ("iPhonella", "puhelimella"),
+           ("iPhonesta", "puhelimesta"), ("iPhonen", "puhelimen"), ("iPhone", "puhelin")],
+    "ja": [("iPhone", "スマートフォン")],
+    "pl": [("iPhone’a", "telefonu"), ("iPhonie", "telefonie"), ("iPhone", "telefon")],
+    "hr": [("iPhoneu", "telefonu"), ("iPhonea", "telefona"), ("iPhone", "telefon")],
+}
+
+JAVA_KEYWORDS = {
+    "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class", "const",
+    "continue", "default", "do", "double", "else", "enum", "extends", "final", "finally", "float",
+    "for", "goto", "if", "implements", "import", "instanceof", "int", "interface", "long", "native",
+    "new", "package", "private", "protected", "public", "return", "short", "static", "super",
+    "switch", "synchronized", "this", "throw", "throws", "transient", "try", "void", "volatile",
+    "while", "true", "false", "null",
+}
+ENTRY = re.compile(r'^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";', re.M)
+INFLECT = re.compile(r"\^\[(.*?)\]\(inflect: true\)")
+
+
+def unescape(value):
+    return value.replace('\\"', '"').replace("\\n", "\n").replace("\\\\", "\\")
+
+
+def parse_strings(path):
+    return {unescape(k): unescape(v) for k, v in ENTRY.findall(path.read_text(encoding="utf-8"))}
+
+
+def resource_name(key):
+    name = key.replace("%@", "x").replace("%lld", "n").replace("…", " ellipsis")
+    name = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")[:60].rstrip("_")
+    if name in JAVA_KEYWORDS:  # "Continue" → continue_, since R.string.continue can't compile
+        return f"{name}_"
+    return name if name and not name[0].isdigit() else f"s_{name}"
+
+
+def android_text(value):
+    value = INFLECT.sub(r"\1", value)
+    placeholders = re.findall(r"%(?:@|lld|d)", value)
+    index = 0
+
+    def convert(match):
+        nonlocal index
+        index += 1
+        kind = "s" if match.group(0) == "%@" else "d"
+        return f"%{index}${kind}" if len(placeholders) > 1 else f"%{kind}"
+
+    value = re.sub(r"%(?:@|lld|d)", convert, value)
+    value = value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    value = value.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"').replace("\n", "\\n")
+    if value[:1] in "@?":
+        value = "\\" + value
+    return value
+
+
+def phone(value, language):
+    for old, new in PHONE[language]:
+        value = value.replace(old, new)
+    return value
+
+
+def category_titles():
+    source = (APPLE / "GroceryCategoryCatalog.swift").read_text()
+    block = source[source.index("private var englishTitle"):source.index("init?(key:")]
+    return dict(re.findall(r'case \.(\w+): "([^"]+)"', block))
+
+
+def strings():
+    keys = json.loads((APPLE.parent / "scripts/l10n/keys.json").read_text())
+    extra = json.loads((ANDROID / "l10n/android.json").read_text())
+    titles = category_titles()
+    names = {}
+    for key in list(keys) + list(extra):
+        name, number = resource_name(key), 2
+        while name in names.values():  # "Product Language" and "Product language"
+            name = f"{resource_name(key)}_{number}"
+            number += 1
+        names[key] = name
+
+    def write(folder, values):
+        path = RES / folder / "strings.xml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lines = ['<?xml version="1.0" encoding="utf-8"?>',
+                 "<!-- Generated by android/scripts/generate.py from the Apple app's translations. -->",
+                 "<resources>"]
+        for key, name in names.items():
+            if key in values:
+                lines.append(f'    <string name="{name}">{android_text(values[key])}</string>')
+        lines.append("</resources>")
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    english = {}
+    for key in keys:
+        value = titles[key[len("category."):]] if key.startswith("category.") else key
+        english[key] = phone(value, "en")
+    for key, translations in extra.items():
+        english[key] = translations.get("en", key)
+    write("values", english)
+    for lproj, qualifier in LANGUAGES.items():
+        source = parse_strings(APPLE / f"{lproj}.lproj/Localizable.strings")
+        values = {k: phone(v, lproj) for k, v in source.items()}
+        for key, translations in extra.items():
+            if lproj not in translations:
+                raise SystemExit(f"android.json: {key!r} has no {lproj} translation")
+            values[key] = translations[lproj]
+        leftovers = [k for k, v in values.items() if "iPhone" in v and "Mac" not in k]
+        if leftovers:
+            print(f"warning: {lproj} still says iPhone in {leftovers}", file=sys.stderr)
+        write(f"values-{qualifier}", values)
+    return names
+
+
+def kotlin_list(values):
+    return ", ".join(json.dumps(v, ensure_ascii=False) for v in values)
+
+
+def catalogs():
+    category = (APPLE / "GroceryCategoryCatalog.swift").read_text()
+
+    def block(start, end):
+        return category[category.index(start):category.index(end, category.index(start))]
+
+    # The block starts at "= [": the Swift type [String: GroceryCategory] has a "]" of its own.
+    start = category.index("= [", category.index("barcodeCategoryCorrections"))
+    corrections = re.findall(r'"(\d+)": \.(\w+)', category[start:category.index("]", start + 3)])
+    icons = re.findall(r'"(\w+)": \.(\w+)', block("iconCategories", "  ]\n"))
+    vocabulary = []
+    vocab_text = block("vocabulary:", "  private static let aliases")
+    for match in re.finditer(r"\(\s*\.(\w+),\s*\[(.*?)\]\s*\)", vocab_text, re.S):
+        vocabulary.append((match.group(1), re.findall(r'"([^"]*)"', match.group(2))))
+    ignored = re.findall(r'"([^"]*)"', block("ignoredProviderTags", "]"))
+    rules = []
+    rules_text = block("providerRules:", "  private static func fuzzyCategory")
+    for match in re.finditer(r"\(\s*\.(\w+),\s*\[(.*?)\]\s*\)", rules_text, re.S):
+        rules.append((match.group(1), re.findall(r'"([^"]*)"', match.group(2))))
+
+    out = ["// Generated by android/scripts/generate.py from GroceryCategoryCatalog.swift. Do not edit.",
+           "package ch.benn0r.shoppinglist.catalog", "",
+           "internal object CategoryData {",
+           "    val barcodeCorrections: Map<String, GroceryCategory> = mapOf(",
+           *[f'        "{b}" to GroceryCategory.{c},' for b, c in corrections], "    )", "",
+           "    val iconCategories: Map<String, GroceryCategory> = mapOf(",
+           *[f'        "{i}" to GroceryCategory.{c},' for i, c in icons], "    )", "",
+           "    val vocabulary: List<Pair<GroceryCategory, List<String>>> = listOf("]
+    for name, words in vocabulary:
+        out.append(f"        GroceryCategory.{name} to listOf({kotlin_list(words)}),")
+    out += ["    )", "", f"    val ignoredProviderTags: Set<String> = setOf({kotlin_list(ignored)})", "",
+            "    val providerRules: List<Pair<GroceryCategory, List<String>>> = listOf("]
+    for name, words in rules:
+        out.append(f"        GroceryCategory.{name} to listOf({kotlin_list(words)}),")
+    out += ["    )", "}", ""]
+    KOTLIN.mkdir(parents=True, exist_ok=True)
+    (KOTLIN / "CategoryData.kt").write_text("\n".join(out), encoding="utf-8")
+
+    icon_source = (APPLE / "GroceryIconCatalog.swift").read_text()
+    aliases = re.findall(r'Alias\(phrase: "([^"]+)", imageName: "([^"]+)"\)', icon_source)
+    out = ["// Generated by android/scripts/generate.py from GroceryIconCatalog.swift. Do not edit.",
+           "package ch.benn0r.shoppinglist.catalog", "",
+           "internal object IconData {",
+           "    /** Phrase → bundled icon, longest phrases first (the order the Apple app checks them). */",
+           "    val aliases: List<Pair<String, String>> = listOf("]
+    out += [f'        "{p}" to "{i}",' for p, i in aliases]
+    out += ["    )", "}", ""]
+    (KOTLIN / "IconData.kt").write_text("\n".join(out), encoding="utf-8")
+    print(f"catalogs: {len(vocabulary)} categories, {len(rules)} rules, {len(aliases)} icon aliases")
+
+
+def demo():
+    source = (APPLE / "Demo.swift").read_text()
+    pair = re.compile(r'"([\w-]+)": "([^"]*)"')
+
+    def names(text):
+        return "mapOf(" + ", ".join(f'"{k}" to {json.dumps(v, ensure_ascii=False)}' for k, v in pair.findall(text)) + ")"
+
+    out = ["// Generated by android/scripts/generate.py from Demo.swift. Do not edit.",
+           "package ch.benn0r.shoppinglist", "",
+           "/** Fictional data for screenshots, in every language. */",
+           "internal object DemoData {",
+           "    data class Item(val icon: String, val category: String, val names: Map<String, String>)", "",
+           "    val items = listOf("]
+    for icon, category, body in re.findall(r'Item\(icon: "(\w+)", category: "(\w+)", names: \[(.*?)\]\)', source, re.S):
+        out.append(f'        Item("{icon}", "{category}", {names(body)}),')
+    out.append("    )")
+    store = source[source.index("static let storeName"):source.index("]", source.index("static let storeName"))]
+    out.append(f"    val storeName = {names(store)}")
+    start = source.index("static var productLabel")
+    label = source[start:source.index("])", start)]
+    out.append(f"    val productLabel = {names(label)}")
+    out += ["}", ""]
+    path = ANDROID / "app/src/main/java/ch/benn0r/shoppinglist/DemoData.kt"
+    path.write_text("\n".join(out), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    names = strings()
+    catalogs()
+    demo()
+    (ANDROID / "l10n/resource-names.json").write_text(
+        json.dumps(names, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"strings: {len(names)} texts in {len(LANGUAGES) + 1} languages")
