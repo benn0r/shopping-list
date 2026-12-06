@@ -3,6 +3,16 @@
 # generated Swift build products
 .build/
 ShoppingList.xcodeproj/
+apple/ShoppingList.xcodeproj/
+
+# Android build output and local SDK path
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
 
 # Legacy/generated JavaScript and Expo output
 .expo/
@@ -11,8 +21,6 @@ dist/
 node_modules/
 playwright-report/
 test-results/
-ios/
-android/
 
 # Native
 .kotlin/

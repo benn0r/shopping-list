@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ -f .env ]]; then
+cd "$(dirname "$0")/.."
+if [[ -f ../.env ]]; then
   set -a
-  source .env
+  source ../.env
   set +a
 fi
 export IOS_DEVELOPMENT_TEAM="${IOS_DEVELOPMENT_TEAM:-}"

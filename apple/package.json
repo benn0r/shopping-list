@@ -9,7 +9,7 @@
     "test": "npm run project:generate && xcodebuild test -project ShoppingList.xcodeproj -scheme ShoppingList -destination \"id=$(bash scripts/simulator.sh 'Shopping List Tests')\" -derivedDataPath .build/DerivedData -enableCodeCoverage YES",
     "test:unit": "npm test",
     "test:e2e": "bash scripts/run-e2e.sh",
-    "mock:providers": "node mocks/provider-server.mjs --port 8787",
+    "mock:providers": "node ../mocks/provider-server.mjs --port 8787",
     "build": "npm run project:generate && xcodebuild -project ShoppingList.xcodeproj -scheme ShoppingList -configuration Release -destination 'generic/platform=iOS' -derivedDataPath .build/DerivedData CODE_SIGNING_ALLOWED=NO build",
     "ios:release": "npm run project:generate && xcodebuild -project ShoppingList.xcodeproj -scheme ShoppingList -configuration Release -destination 'generic/platform=iOS' -derivedDataPath .build/DerivedData -allowProvisioningUpdates build",
     "deploy": "bash scripts/deploy-ios.sh",

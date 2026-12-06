@@ -3,9 +3,9 @@
 # Bump CURRENT_PROJECT_VERSION in project.yml before uploading another build of the same version.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ -f .env ]]; then
+if [[ -f ../.env ]]; then
   set -a
-  source .env
+  source ../.env
   set +a
 fi
 # Signs with the Apple account signed in to Xcode. UPLOAD_WITH_API_KEY=1 uses the App Store

@@ -6,8 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # ASC_KEY_ID and ASC_ISSUER_ID from .env (not committed); the key itself stays in
 # ~/.appstoreconnect/private_keys.
-if [[ -f .env ]]; then
-  export $(grep -E '^ASC_(KEY_ID|ISSUER_ID)=' .env | xargs)
+if [[ -f ../.env ]]; then
+  export $(grep -E '^ASC_(KEY_ID|ISSUER_ID)=' ../.env | xargs)
 fi
 # A Python with pyjwt and cryptography: .build/appstore-venv, created on first use.
 if [[ -z "${PYTHON:-}" ]]; then

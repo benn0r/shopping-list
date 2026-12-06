@@ -1,7 +1,14 @@
-name: Native iOS CI
+name: iOS and macOS CI
 on:
   push:
+    paths-ignore: ["android/**"]
   pull_request:
+    paths-ignore: ["android/**"]
+
+# The Apple app lives in apple/; the Android app has its own workflow.
+defaults:
+  run:
+    working-directory: apple
 
 concurrency:
   group: ${{ gitea.workflow }}-${{ gitea.ref }}
@@ -23,7 +30,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ios-release-build
-          path: .build/DerivedData/Build/Products/Release-iphoneos/Shopping List.app
+          path: apple/.build/DerivedData/Build/Products/Release-iphoneos/Shopping List.app
           if-no-files-found: error
 
   test:
@@ -73,6 +80,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: shopping-list-ios-${{ gitea.sha }}
-          path: .build/DerivedData/Build/Products/Release-iphoneos/Shopping List.app
+          path: apple/.build/DerivedData/Build/Products/Release-iphoneos/Shopping List.app
           if-no-files-found: error
           retention-days: 30

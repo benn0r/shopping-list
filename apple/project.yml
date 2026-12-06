@@ -32,7 +32,7 @@ targets:
         destinationFilters: [iOS]
       - path: ShoppingListApp/Mac
         destinationFilters: [macOS]
-      - path: assets/food-icons
+      - path: ../assets/food-icons
         buildPhase: resources
     entitlements:
       path: ShoppingListApp/ShoppingList.entitlements

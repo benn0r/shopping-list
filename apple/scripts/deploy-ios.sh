@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ -f .env ]]; then
+cd "$(dirname "$0")/.."
+if [[ -f ../.env ]]; then
   set -a
-  source .env
+  source ../.env
   set +a
 fi
 : "${IOS_DEVICE_ID:?Set IOS_DEVICE_ID to the target device identifier}"

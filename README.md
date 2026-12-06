@@ -3,19 +3,29 @@
 > [!IMPORTANT]
 > **This entire repository, including the application, design, tests, documentation, and deployment setup was made with AI.**
 
-Shopping List is a private, iPhone-only companion for planning groceries, scanning products, and
-keeping a useful record of each shop. It is written entirely in Swift 6 and SwiftUI. All lists,
+Shopping List is a private companion for planning groceries, scanning products, and keeping a
+useful record of each shop. The iPhone and Mac app is written in Swift 6 and SwiftUI; an Android
+app in Kotlin and Jetpack Compose is in development. All lists,
 product metadata, stores, and shopping history are available locally; optional provider adapters
 can synchronize individual lists without changing the core app.
+
+## Repository layout
+
+- `apple/`: the iPhone and Mac app (SwiftUI), its tests, Maestro flows, App Store listing,
+  screenshots and scripts. Run its `npm` commands from this folder.
+- `android/`: the Android app (Kotlin, Jetpack Compose).
+- `assets/`: the grocery icons both apps ship with.
+- `mocks/`: the local provider server both apps' end-to-end tests use.
+- `.env` (not committed, see `.env.example`) stays at the repository root for both apps.
 
 ## Screenshots
 
 | Shopping list | Barcode scanner |
 | --- | --- |
-| <img src="screenshots/ios-shopping-list.png" alt="A grocery list displayed as category-coloured tiles" width="320"> | <img src="screenshots/ios-scanner.png" alt="Barcode scanner with a fictional product and barcode in the camera frame" width="320"> |
-| <img src="screenshots/ios-product.png" alt="Scanned fictional product with its photo, barcode, source, and store" width="320"> | |
+| <img src="apple/screenshots/ios-shopping-list.png" alt="A grocery list displayed as category-coloured tiles" width="320"> | <img src="apple/screenshots/ios-scanner.png" alt="Barcode scanner with a fictional product and barcode in the camera frame" width="320"> |
+| <img src="apple/screenshots/ios-product.png" alt="Scanned fictional product with its photo, barcode, source, and store" width="320"> | |
 | **Shopping** | **Settings** |
-| <img src="screenshots/ios-shopping.png" alt="New shopping setup with a fictional store" width="320"> | <img src="screenshots/ios-settings.png" alt="Native appearance, list, store, and product settings" width="320"> |
+| <img src="apple/screenshots/ios-shopping.png" alt="New shopping setup with a fictional store" width="320"> | <img src="apple/screenshots/ios-settings.png" alt="Native appearance, list, store, and product settings" width="320"> |
 
 ## Features
 
@@ -55,6 +65,8 @@ can synchronize individual lists without changing the core app.
 - [Maestro](https://maestro.mobile.dev/) for E2E tests: `brew install maestro`
 
 ## Commands
+
+Run these from `apple/`.
 
 Copy `.env.example` to the ignored `.env` file and set `IOS_DEVELOPMENT_TEAM` to your Apple
 Developer Team ID. Project generation then applies automatic signing every time, so regenerating
@@ -106,12 +118,12 @@ project.
 
 ## Architecture
 
-- `ShoppingListApp/Models.swift`: provider-neutral persisted data
-- `ShoppingListApp/AppStore.swift`: local storage and shopping workflows
-- `ShoppingListApp/Providers.swift`: Bring/Mealie adapters
-- `ShoppingListApp/*Screen.swift`: native SwiftUI interface
+- `apple/ShoppingListApp/Models.swift`: provider-neutral persisted data
+- `apple/ShoppingListApp/AppStore.swift`: local storage and shopping workflows
+- `apple/ShoppingListApp/Providers.swift`: Bring/Mealie adapters
+- `apple/ShoppingListApp/*Screen.swift`: native SwiftUI interface
 - `ShoppingListTests/`: XCTest unit tests
-- `maestro/`: simulator E2E flows
+- `apple/maestro/`: simulator E2E flows
 - `mocks/`: deterministic local provider API
 
 See [PRIVACY.md](PRIVACY.md) for privacy details.
