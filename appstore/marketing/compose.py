@@ -60,6 +60,12 @@ TEXT = {
         "Fale para sua IA.\nJá está na lista.",
         "Funciona com assistentes de IA via MCP.\nEscaneie códigos, compre por corredor.",
     ),
+    "hr": (
+        "Reci svom AI-u.\nVeć je na popisu.",
+        "Tvoj AI asistent dodaje artikle putem MCP-a.\nSkeniraj barkodove, kupuj po odjelima.",
+        "Reci svom AI-u.\nVeć je na popisu.",
+        "Radi s AI asistentima putem MCP-a.\nSkeniraj barkodove, kupuj po odjelima.",
+    ),
     "nl": (
         "Zeg het je AI.\nHet staat op de lijst.",
         "Je AI-assistent zet artikelen op je lijst via MCP.\nScan barcodes, winkel per gangpad.",

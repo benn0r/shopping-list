@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 LANGUAGES=(
   "en:en:en_US" "de:de:de_CH" "fr:fr:fr_FR" "it:it:it_IT" "es:es:es_ES" "nl:nl:nl_NL"
   "pt-PT:pt:pt_PT" "pt-BR:pt-BR:pt_BR" "sv:sv:sv_SE" "da:da:da_DK" "nb:nb:nb_NO"
-  "fi:fi:fi_FI" "ja:ja:ja_JP" "pl:pl:pl_PL"
+  "fi:fi:fi_FI" "ja:ja:ja_JP" "pl:pl:pl_PL" "hr:hr:hr_HR"
 )
 app="build/mac/Build/Products/Debug/Shopping List.app/Contents/MacOS/Shopping List"
 if [[ -z "${SKIP_BUILD:-}" ]]; then

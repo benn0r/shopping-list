@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fills the editable App Store version: listing texts, screenshots (6.1" and 6.9"), and the
-# header and search-results images, in all 14 languages. Nothing is submitted for review.
+# header and search-results images, in all 15 languages. Nothing is submitted for review.
 # Needs ASC_KEY_ID and ASC_ISSUER_ID (see scripts/appstore.py) and a Python with pyjwt.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,7 +24,9 @@ if [[ "${1:-}" == "attach-build" ]]; then
   build="${2:-$(sed -n 's/.*CURRENT_PROJECT_VERSION: *//p' project.yml | head -1)}"
   exec "$PY" scripts/appstore.py attach-build "$build"
 fi
-ALL=(en de fr it es nl pt-PT pt-BR sv da nb fi ja pl)
+ALL=(en de fr it es nl pt-PT pt-BR sv da nb fi ja pl hr)
+# LANGS="hr de" limits the run to those languages.
+if [[ -n "${LANGS:-}" ]]; then read -ra ALL <<<"$LANGS"; fi
 # `appstore-upload.sh version [x.y]`: create the next App Store version (default: MARKETING_VERSION
 # in project.yml without a trailing .0); App Store Connect copies the previous listing.
 if [[ "${1:-}" == "version" ]]; then

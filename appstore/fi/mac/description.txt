@@ -30,6 +30,6 @@ YKSITYINEN
 • Ei mainoksia, ei seurantaa, ei analytiikkaa
 • Poista Cloud-tilisi Asetuksissa milloin tahansa; kopiot listoistasi jäävät Maciin
 
-Saatavilla suomeksi, englanniksi, saksaksi, ranskaksi, italiaksi, espanjaksi, portugaliksi, hollanniksi, tanskaksi, ruotsiksi, norjaksi, puolaksi ja japaniksi.
+Saatavilla suomeksi, englanniksi, saksaksi, ranskaksi, italiaksi, espanjaksi, portugaliksi, hollanniksi, tanskaksi, ruotsiksi, norjaksi, puolaksi, japaniksi ja kroatiaksi.
 
 Ostoslista - Scan & Shop on itsenäinen eikä liity Bring! Labs AG:hen tai Mealie-projektiin.

@@ -67,6 +67,7 @@ LOCALES = {
     "fi": "fi",
     "ja": "ja",
     "pl": "pl",
+    "hr": "hr",
 }
 # Folder → language prefix of the pages on shopping-list.tueftli.com (home, support, privacy).
 SITE_LOCALES = {"pt-PT": "pt-pt", "pt-BR": "pt-br"}
