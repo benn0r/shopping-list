@@ -287,3 +287,33 @@
 "Offline: lists are stored on this Mac" = "Frakoblet: listene lagres på denne Macen";
 "Shopping List Cloud with your Apple ID. Share lists with family, use them on iPhone and Mac, and connect AI assistants." = "Shopping List Cloud med Apple-ID-en din. Del lister med familien, bruk dem på iPhone og Mac, og koble til KI-assistenter.";
 "Your lists stay on this Mac. No account needed." = "Listene dine blir på denne Macen. Ingen konto nødvendig.";
+
+/* Siri and Shortcuts */
+"Add Items" = "Legg til varer";
+"Check Off Item" = "Kryss av vare";
+"Remove Item" = "Fjern vare";
+"Change Item" = "Endre vare";
+"Get Items" = "Hent varer";
+"Create List" = "Opprett liste";
+"Open List" = "Åpne liste";
+"Separate several items with commas." = "Skill flere varer med komma.";
+"Items" = "Varer";
+"New Name" = "Nytt navn";
+"What do you want to add?" = "Hva vil du legge til?";
+"Which item?" = "Hvilken vare?";
+"What's the new name?" = "Hva er det nye navnet?";
+"Which list?" = "Hvilken liste?";
+"What should the list be called?" = "Hva skal listen hete?";
+"Added %@ to %@." = "La til %@ i %@.";
+"Checked off %@." = "Krysset av %@.";
+"Removed %@ from %@." = "Fjernet %@ fra %@.";
+"Changed %@ to %@." = "Endret %@ til %@.";
+"%@ is empty." = "%@ er tom.";
+"On %@: %@." = "På %@: %@.";
+"Created %@." = "Opprettet %@.";
+"Renamed %@ to %@." = "Ga %@ det nye navnet %@.";
+"Delete %@ and all its items?" = "Slette %@ og alle varene på den?";
+"Deleted %@." = "Slettet %@.";
+"This list no longer exists." = "Denne listen finnes ikke lenger.";
+"This item is no longer on the list." = "Denne varen er ikke lenger på listen.";
+"The last list can't be deleted." = "Den siste listen kan ikke slettes.";

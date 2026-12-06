@@ -9,7 +9,7 @@ extension Color {
 #if os(iOS)
   @main
   struct ShoppingListApp: App {
-    @StateObject private var store = AppStore()
+    @StateObject private var store = AppStore.shared
     @Environment(\.scenePhase) private var scenePhase
     var body: some Scene {
       WindowGroup {
@@ -24,6 +24,8 @@ extension Color {
           }
         } else {
           Task { await store.flushPersistence() }
+          // Siri matches spoken item and list names against the latest ones.
+          ShoppingListShortcuts.updateAppShortcutParameters()
         }
       }
     }

@@ -3,6 +3,9 @@ import SwiftUI
 
 @MainActor
 final class AppStore: ObservableObject {
+  /// The store the app's windows and its Siri and Shortcuts actions share. Tests may replace it.
+  static var shared = AppStore()
+
   @Published var lists: [ShoppingListDefinition]
   @Published var stores: [StoreDefinition]
   @Published var items: [UUID: [ShoppingItem]]
@@ -161,20 +164,23 @@ final class AppStore: ObservableObject {
     label: String, barcode: String? = nil, imageURL: URL? = nil, brand: String? = nil,
     stores: [String] = [], quantity: Double? = nil, unit: String? = nil,
     exactLabel: String? = nil, genericLabel: String? = nil, productSource: String? = nil,
-    productType: String? = nil, categoryHints: [String]? = nil, metadataResolved: Bool? = nil
+    productType: String? = nil, categoryHints: [String]? = nil, metadataResolved: Bool? = nil,
+    to listID: UUID? = nil
   ) async {
     let value = label.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !value.isEmpty else { return }
+    let listID = listID.flatMap { id in lists.contains { $0.id == id } ? id : nil } ?? activeListID
+    let targetList = lists.first(where: { $0.id == listID }) ?? activeList
     // Adding an item before answering the welcome card keeps the first list on this iPhone.
     let item = ShoppingItem(
       barcode: barcode, label: value, brand: brand, imageURL: imageURL, quantity: quantity,
       unit: unit, stores: stores, exactLabel: exactLabel, genericLabel: genericLabel,
       productSource: productSource, productType: productType, categoryHints: categoryHints,
       metadataResolved: metadataResolved,
-      sourceListID: activeListID)
-    items[activeListID, default: []].append(item)
+      sourceListID: listID)
+    items[listID, default: []].append(item)
     save()
-    if let target = activeList.syncTarget {
+    if let target = targetList.syncTarget {
       uploadingItemIDs.insert(item.id)
       defer { uploadingItemIDs.remove(item.id) }
       do {
@@ -189,6 +195,38 @@ final class AppStore: ObservableObject {
           save()
         }
       } catch { errorMessage = error.localizedDescription }
+    }
+  }
+
+  /// Changes an item's name or quantity. A new name drops the product details of the old one. On a
+  /// synced list the item is replaced, since the providers can't edit items in place.
+  func updateItem(_ item: ShoppingItem, in listID: UUID, label: String, quantity: Double?) async {
+    let value = label.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !value.isEmpty, let list = lists.first(where: { $0.id == listID }),
+      let index = items[listID]?.firstIndex(where: { $0.id == item.id })
+    else { return }
+    let current = items[listID]![index]
+    let renamed = current.label != value
+    if list.syncTarget == nil {
+      var updated = renamed ? ShoppingItem(label: value, sourceListID: listID) : current
+      updated.id = current.id
+      updated.addedAt = current.addedAt
+      updated.quantity = quantity
+      items[listID]![index] = updated
+      save()
+      return
+    }
+    await remove(current, from: listID)
+    if renamed {
+      await addItem(label: value, quantity: quantity, to: listID)
+    } else {
+      await addItem(
+        label: value, barcode: current.barcode, imageURL: current.imageURL, brand: current.brand,
+        stores: current.stores, quantity: quantity, unit: current.unit,
+        exactLabel: current.exactLabel, genericLabel: current.genericLabel,
+        productSource: current.productSource, productType: current.productType,
+        categoryHints: current.categoryHints, metadataResolved: current.metadataResolved,
+        to: listID)
     }
   }
 

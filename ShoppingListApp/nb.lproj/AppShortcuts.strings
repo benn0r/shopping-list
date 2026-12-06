@@ -1,0 +1,16 @@
+/* Siri phrases. Each must name ${applicationName}. */
+"Add to ${applicationName}" = "Legg til i ${applicationName}";
+"Add items to ${applicationName}" = "Legg til varer i ${applicationName}";
+"Add something to ${list} in ${applicationName}" = "Legg til noe i ${list} i ${applicationName}";
+"Check off ${item} in ${applicationName}" = "Kryss av ${item} i ${applicationName}";
+"Check off an item in ${applicationName}" = "Kryss av en vare i ${applicationName}";
+"Remove ${item} from ${applicationName}" = "Fjern ${item} fra ${applicationName}";
+"Remove an item from ${applicationName}" = "Fjern en vare fra ${applicationName}";
+"Change ${item} in ${applicationName}" = "Endre ${item} i ${applicationName}";
+"Change an item in ${applicationName}" = "Endre en vare i ${applicationName}";
+"What's on my ${applicationName}" = "Hva står på min ${applicationName}";
+"What's on ${list} in ${applicationName}" = "Hva står på ${list} i ${applicationName}";
+"Open ${list} in ${applicationName}" = "Åpne ${list} i ${applicationName}";
+"Create a list in ${applicationName}" = "Opprett en liste i ${applicationName}";
+"Rename ${list} in ${applicationName}" = "Gi nytt navn til ${list} i ${applicationName}";
+"Delete ${list} in ${applicationName}" = "Slett ${list} i ${applicationName}";

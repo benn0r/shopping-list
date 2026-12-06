@@ -287,3 +287,33 @@
 "Offline: lists are stored on this Mac" = "Hors ligne : les listes sont stockées sur ce Mac";
 "Shopping List Cloud with your Apple ID. Share lists with family, use them on iPhone and Mac, and connect AI assistants." = "Shopping List Cloud avec votre identifiant Apple. Partagez des listes en famille, utilisez-les sur iPhone et Mac et connectez des assistants IA.";
 "Your lists stay on this Mac. No account needed." = "Vos listes restent sur ce Mac. Aucun compte requis.";
+
+/* Siri and Shortcuts */
+"Add Items" = "Ajouter des articles";
+"Check Off Item" = "Cocher un article";
+"Remove Item" = "Retirer un article";
+"Change Item" = "Modifier un article";
+"Get Items" = "Obtenir les articles";
+"Create List" = "Créer une liste";
+"Open List" = "Ouvrir la liste";
+"Separate several items with commas." = "Séparez plusieurs articles par des virgules.";
+"Items" = "Articles";
+"New Name" = "Nouveau nom";
+"What do you want to add?" = "Que voulez-vous ajouter ?";
+"Which item?" = "Quel article ?";
+"What's the new name?" = "Quel est le nouveau nom ?";
+"Which list?" = "Quelle liste ?";
+"What should the list be called?" = "Comment appeler la liste ?";
+"Added %@ to %@." = "%@ ajouté à %@.";
+"Checked off %@." = "%@ coché.";
+"Removed %@ from %@." = "%@ retiré de %@.";
+"Changed %@ to %@." = "%@ remplacé par %@.";
+"%@ is empty." = "%@ est vide.";
+"On %@: %@." = "Sur %@ : %@.";
+"Created %@." = "%@ créée.";
+"Renamed %@ to %@." = "%@ renommée en %@.";
+"Delete %@ and all its items?" = "Supprimer %@ et tous ses articles ?";
+"Deleted %@." = "%@ supprimée.";
+"This list no longer exists." = "Cette liste n’existe plus.";
+"This item is no longer on the list." = "Cet article n’est plus sur la liste.";
+"The last list can't be deleted." = "La dernière liste ne peut pas être supprimée.";

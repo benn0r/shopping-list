@@ -1,0 +1,16 @@
+/* Siri phrases. Each must name ${applicationName}. */
+"Add to ${applicationName}" = "Lisää ${applicationName}-sovellukseen";
+"Add items to ${applicationName}" = "Lisää tuotteita ${applicationName}-sovellukseen";
+"Add something to ${list} in ${applicationName}" = "Lisää jotain listaan ${list} ${applicationName}-sovelluksessa";
+"Check off ${item} in ${applicationName}" = "Kuittaa ${item} ${applicationName}-sovelluksessa";
+"Check off an item in ${applicationName}" = "Kuittaa tuote ${applicationName}-sovelluksessa";
+"Remove ${item} from ${applicationName}" = "Poista ${item} ${applicationName}-sovelluksesta";
+"Remove an item from ${applicationName}" = "Poista tuote ${applicationName}-sovelluksesta";
+"Change ${item} in ${applicationName}" = "Muuta tuotetta ${item} ${applicationName}-sovelluksessa";
+"Change an item in ${applicationName}" = "Muuta tuotetta ${applicationName}-sovelluksessa";
+"What's on my ${applicationName}" = "Mitä ${applicationName}-listallani on";
+"What's on ${list} in ${applicationName}" = "Mitä listalla ${list} on ${applicationName}-sovelluksessa";
+"Open ${list} in ${applicationName}" = "Avaa ${list} ${applicationName}-sovelluksessa";
+"Create a list in ${applicationName}" = "Luo lista ${applicationName}-sovelluksessa";
+"Rename ${list} in ${applicationName}" = "Nimeä ${list} uudelleen ${applicationName}-sovelluksessa";
+"Delete ${list} in ${applicationName}" = "Poista ${list} ${applicationName}-sovelluksessa";

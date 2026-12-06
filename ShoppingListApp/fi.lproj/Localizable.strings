@@ -287,3 +287,33 @@
 "Offline: lists are stored on this Mac" = "Offline: listat tallennetaan tähän Maciin";
 "Shopping List Cloud with your Apple ID. Share lists with family, use them on iPhone and Mac, and connect AI assistants." = "Shopping List Cloud Apple ID:lläsi. Jaa listoja perheen kanssa, käytä niitä iPhonella ja Macilla ja yhdistä tekoälyavustajia.";
 "Your lists stay on this Mac. No account needed." = "Listasi pysyvät tässä Macissa. Tiliä ei tarvita.";
+
+/* Siri and Shortcuts */
+"Add Items" = "Lisää tuotteita";
+"Check Off Item" = "Kuittaa tuote";
+"Remove Item" = "Poista tuote";
+"Change Item" = "Muuta tuotetta";
+"Get Items" = "Hae tuotteet";
+"Create List" = "Luo lista";
+"Open List" = "Avaa lista";
+"Separate several items with commas." = "Erota useat tuotteet pilkuilla.";
+"Items" = "Tuotteet";
+"New Name" = "Uusi nimi";
+"What do you want to add?" = "Mitä haluat lisätä?";
+"Which item?" = "Mikä tuote?";
+"What's the new name?" = "Mikä on uusi nimi?";
+"Which list?" = "Mikä lista?";
+"What should the list be called?" = "Mikä listan nimeksi tulee?";
+"Added %@ to %@." = "%@ lisätty listaan %@.";
+"Checked off %@." = "%@ kuitattu.";
+"Removed %@ from %@." = "%@ poistettu listasta %@.";
+"Changed %@ to %@." = "%@ muutettu muotoon %@.";
+"%@ is empty." = "%@ on tyhjä.";
+"On %@: %@." = "Listalla %@: %@.";
+"Created %@." = "%@ luotu.";
+"Renamed %@ to %@." = "%@ nimetty uudelleen: %@.";
+"Delete %@ and all its items?" = "Poistetaanko %@ ja kaikki sen tuotteet?";
+"Deleted %@." = "%@ poistettu.";
+"This list no longer exists." = "Tätä listaa ei ole enää.";
+"This item is no longer on the list." = "Tämä tuote ei ole enää listalla.";
+"The last list can't be deleted." = "Viimeistä listaa ei voi poistaa.";

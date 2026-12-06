@@ -1,0 +1,16 @@
+/* Siri phrases. Each must name ${applicationName}. */
+"Add to ${applicationName}" = "${applicationName}に追加";
+"Add items to ${applicationName}" = "${applicationName}に品目を追加";
+"Add something to ${list} in ${applicationName}" = "${applicationName}の${list}に追加";
+"Check off ${item} in ${applicationName}" = "${applicationName}で${item}をチェック";
+"Check off an item in ${applicationName}" = "${applicationName}で品目をチェック";
+"Remove ${item} from ${applicationName}" = "${applicationName}から${item}を削除";
+"Remove an item from ${applicationName}" = "${applicationName}から品目を削除";
+"Change ${item} in ${applicationName}" = "${applicationName}で${item}を変更";
+"Change an item in ${applicationName}" = "${applicationName}で品目を変更";
+"What's on my ${applicationName}" = "${applicationName}に何がある";
+"What's on ${list} in ${applicationName}" = "${applicationName}の${list}に何がある";
+"Open ${list} in ${applicationName}" = "${applicationName}で${list}を開く";
+"Create a list in ${applicationName}" = "${applicationName}でリストを作成";
+"Rename ${list} in ${applicationName}" = "${applicationName}で${list}の名前を変更";
+"Delete ${list} in ${applicationName}" = "${applicationName}で${list}を削除";

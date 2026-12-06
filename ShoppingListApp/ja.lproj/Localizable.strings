@@ -287,3 +287,33 @@
 "Offline: lists are stored on this Mac" = "オフライン：リストはこのMacに保存されます";
 "Shopping List Cloud with your Apple ID. Share lists with family, use them on iPhone and Mac, and connect AI assistants." = "Apple IDでShopping List Cloudを使用。家族とリストを共有し、iPhoneとMacで使い、AIアシスタントと連携できます。";
 "Your lists stay on this Mac. No account needed." = "リストはこのMacに保存されます。アカウントは不要です。";
+
+/* Siri and Shortcuts */
+"Add Items" = "品目を追加";
+"Check Off Item" = "品目をチェック";
+"Remove Item" = "品目を削除";
+"Change Item" = "品目を変更";
+"Get Items" = "品目を取得";
+"Create List" = "リストを作成";
+"Open List" = "リストを開く";
+"Separate several items with commas." = "複数の品目はカンマで区切ります。";
+"Items" = "品目";
+"New Name" = "新しい名前";
+"What do you want to add?" = "何を追加しますか？";
+"Which item?" = "どの品目ですか？";
+"What's the new name?" = "新しい名前は何ですか？";
+"Which list?" = "どのリストですか？";
+"What should the list be called?" = "リストの名前は何にしますか？";
+"Added %@ to %@." = "%@を%@に追加しました。";
+"Checked off %@." = "%@をチェックしました。";
+"Removed %@ from %@." = "%@を%@から削除しました。";
+"Changed %@ to %@." = "%@を%@に変更しました。";
+"%@ is empty." = "%@は空です。";
+"On %@: %@." = "%@：%@。";
+"Created %@." = "%@を作成しました。";
+"Renamed %@ to %@." = "%@の名前を%@に変更しました。";
+"Delete %@ and all its items?" = "%@とその品目をすべて削除しますか？";
+"Deleted %@." = "%@を削除しました。";
+"This list no longer exists." = "このリストはもうありません。";
+"This item is no longer on the list." = "この品目はもうリストにありません。";
+"The last list can't be deleted." = "最後のリストは削除できません。";

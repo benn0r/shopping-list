@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct ShoppingListMacApp: App {
-  @StateObject private var store = AppStore()
+  @StateObject private var store = AppStore.shared
   @Environment(\.scenePhase) private var scenePhase
 
   var body: some Scene {
@@ -20,6 +20,7 @@ struct ShoppingListMacApp: App {
         if !MacEnvironment.isRunningTests { Task { await store.backgroundSync() } }
       } else {
         Task { await store.flushPersistence() }
+        ShoppingListShortcuts.updateAppShortcutParameters()
       }
     }
 

@@ -1,0 +1,16 @@
+/* Siri phrases. Each must name ${applicationName}. */
+"Add to ${applicationName}" = "Adicionar à ${applicationName}";
+"Add items to ${applicationName}" = "Adicionar itens à ${applicationName}";
+"Add something to ${list} in ${applicationName}" = "Adicionar algo a ${list} na ${applicationName}";
+"Check off ${item} in ${applicationName}" = "Marcar ${item} na ${applicationName}";
+"Check off an item in ${applicationName}" = "Marcar um item na ${applicationName}";
+"Remove ${item} from ${applicationName}" = "Remover ${item} da ${applicationName}";
+"Remove an item from ${applicationName}" = "Remover um item da ${applicationName}";
+"Change ${item} in ${applicationName}" = "Alterar ${item} na ${applicationName}";
+"Change an item in ${applicationName}" = "Alterar um item na ${applicationName}";
+"What's on my ${applicationName}" = "O que tem na minha ${applicationName}";
+"What's on ${list} in ${applicationName}" = "O que tem em ${list} na ${applicationName}";
+"Open ${list} in ${applicationName}" = "Abrir ${list} na ${applicationName}";
+"Create a list in ${applicationName}" = "Criar uma lista na ${applicationName}";
+"Rename ${list} in ${applicationName}" = "Renomear ${list} na ${applicationName}";
+"Delete ${list} in ${applicationName}" = "Apagar ${list} na ${applicationName}";
