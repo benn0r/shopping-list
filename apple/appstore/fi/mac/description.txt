@@ -19,6 +19,10 @@ KERRO TEKOÄLYLLE
 • Yhdistä tekoälyavustajat MCP:n kautta lukemaan listoja ja lisäämään ja kuittaamaan tuotteita
 • ”Lisää kaikki lasagneen” muuttuu tuotteiksi listallasi
 
+SIRI JA PIKAKOMENNOT
+• Lisää, kuittaa, muuta ja poista tuotteita äänellä
+• Luo, nimeä uudelleen, avaa ja poista listoja tai kuuntele lista
+
 IPHONE JA MAC
 • Sama appi iPhonella, viivakoodinlukijan ja kauppaan sopivan ostostilan kanssa
 • Shopping List Cloudilla listasi pysyvät synkronoituina kaikilla laitteillasi

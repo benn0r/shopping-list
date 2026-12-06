@@ -19,6 +19,10 @@ SI DET TIL AI-EN DIN
 • Koble til AI-assistenter via MCP, så de kan lese lister, legge til varer og krysse dem av
 • «Legg til alt til en lasagne» blir varer på listen din
 
+SIRI OG SNARVEIER
+• Legg til, kryss av, endre og fjern varer med stemmen
+• Opprett, gi nytt navn til, åpne og slett lister, eller få en liste lest opp
+
 IPHONE OG MAC
 • Den samme appen på iPhone, med strekkodeskanner og en handlemodus for butikken
 • Med Shopping List Cloud holdes listene dine synkronisert på alle enhetene dine

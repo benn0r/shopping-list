@@ -19,6 +19,10 @@ DILLO ALLA TUA IA
 • Collega assistenti IA tramite MCP per leggere le liste, aggiungere e spuntare articoli
 • «Aggiungi tutto per una lasagna» diventa articoli nella tua lista
 
+SIRI E COMANDI RAPIDI
+• Aggiungi, spunta, modifica e rimuovi articoli con la voce
+• Crea, rinomina, apri ed elimina liste, o fatti leggere una lista
+
 IPHONE E MAC
 • La stessa app su iPhone, con scansione dei codici a barre e una modalità spesa per il negozio
 • Con Shopping List Cloud le tue liste restano sincronizzate su tutti i tuoi dispositivi

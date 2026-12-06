@@ -19,6 +19,10 @@ SÄG DET TILL DIN AI
 • Anslut AI-assistenter via MCP så att de kan läsa listor, lägga till och bocka av varor
 • ”Lägg till allt till en lasagne” blir varor på din lista
 
+SIRI OCH GENVÄGAR
+• Lägg till, bocka av, ändra och ta bort varor med rösten
+• Skapa, byt namn på, öppna och radera listor, eller få en lista uppläst
+
 IPHONE OCH MAC
 • Samma app på iPhone, med streckkodsläsare och ett handlingsläge för butiken
 • Med Shopping List Cloud hålls dina listor synkade på alla dina enheter

@@ -19,6 +19,10 @@ DIGA À SUA IA
 • Ligue assistentes de IA através de MCP para ler listas, adicionar e marcar artigos
 • "Adiciona tudo para uma lasanha" torna-se artigos na sua lista
 
+SIRI E ATALHOS
+• Adicione, marque, altere e remova artigos por voz
+• Crie, mude o nome, abra e elimine listas, ou ouça uma lista
+
 IPHONE E MAC
 • A mesma app no iPhone, com leitura de códigos de barras e um modo de compras para a loja
 • Com o Shopping List Cloud, as suas listas ficam sincronizadas em todos os seus dispositivos

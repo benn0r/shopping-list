@@ -1,6 +1,6 @@
 Hello App Review,
 
-This is the first macOS version of Shopping List - Scan & Shop (Universal Purchase with the iPhone app, same bundle ID).
+Shopping List - Scan & Shop for the Mac (Universal Purchase with the iPhone app, same bundle ID). New in this version: Siri and Shortcuts actions, and Croatian.
 
 1. Setup and access
 No account is needed. On first launch the app asks how it should be used:
@@ -12,6 +12,7 @@ The mode can be changed later in Settings (⌘,) → Account.
 - Type an item into the "Add Item" field in the toolbar and press Return (⌘N focuses the field).
 - Click an item to see its details in the info pane on the right; Mark as Bought or Delete it there, from the toolbar, or with ⌘⌫.
 - Lists are in the sidebar; "New List" creates one, and right-clicking a list renames or deletes it.
+- Siri and Shortcuts: the actions (Add Items, Check Off Item, Get Items, Create List, …) appear in the Shortcuts app under Shopping List and work in both modes.
 - Barcode scanning is only available in the iPhone app; items scanned there appear on the Mac when signed in to Shopping List Cloud.
 
 3. Account deletion

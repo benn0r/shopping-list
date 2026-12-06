@@ -19,6 +19,10 @@ ZEG HET JE AI
 • Koppel AI-assistenten via MCP om lijsten te lezen en artikelen toe te voegen en af te vinken
 • 'Zet alles voor lasagne op de lijst' wordt artikelen op je lijst
 
+SIRI EN OPDRACHTEN
+• Voeg artikelen toe, vink ze af, wijzig of verwijder ze met je stem
+• Maak, hernoem, open en verwijder lijsten, of laat een lijst voorlezen
+
 IPHONE EN MAC
 • Dezelfde app op de iPhone, met barcodescanner en een winkelmodus voor in de winkel
 • Met Shopping List Cloud blijven je lijsten gesynchroniseerd op al je apparaten

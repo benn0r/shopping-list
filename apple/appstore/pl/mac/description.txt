@@ -19,6 +19,10 @@ POWIEDZ SWOJEJ AI
 • Połącz asystentów AI przez MCP, aby czytali listy, dodawali i odhaczali produkty
 • „Dodaj wszystko do lasagne” zamienia się w produkty na Twojej liście
 
+SIRI I SKRÓTY
+• Dodawaj, odhaczaj, zmieniaj i usuwaj produkty głosem
+• Twórz, zmieniaj nazwy, otwieraj i usuwaj listy albo posłuchaj listy
+
 IPHONE I MAC
 • Ta sama aplikacja na iPhonie, ze skanerem kodów kreskowych i trybem zakupów w sklepie
 • Dzięki Shopping List Cloud listy są zsynchronizowane na wszystkich Twoich urządzeniach

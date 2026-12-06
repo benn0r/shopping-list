@@ -19,6 +19,10 @@ SAG ES DEINER KI
 • Verbinde KI-Assistenten über MCP und lass sie Listen lesen, Artikel hinzufügen und abhaken
 • „Füg alles für eine Lasagne hinzu“ wird zu Artikeln auf deiner Liste
 
+SIRI UND KURZBEFEHLE
+• Füge Artikel per Sprache hinzu, hake sie ab, ändere oder entferne sie
+• Erstelle, benenne, öffne und lösche Listen oder lass dir eine Liste vorlesen
+
 IPHONE UND MAC
 • Dieselbe App auf dem iPhone, mit Barcode-Scanner und Einkaufsmodus fürs Geschäft
 • Mit Shopping List Cloud bleiben deine Listen auf all deinen Geräten synchron
