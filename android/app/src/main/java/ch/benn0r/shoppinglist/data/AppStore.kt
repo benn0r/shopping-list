@@ -142,7 +142,19 @@ class AppStore(
         if (isDemo) return
         persistenceJob?.cancel()
         val (snapshot, secrets) = persistenceState()
-        runCatching { persistence.write(snapshot, secrets, storageFile) }.onFailure { errorMessage = it.message }
+        try {
+            persistence.write(snapshot, secrets, storageFile)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            errorMessage = error.message
+        }
+    }
+
+    /** Saves now, in the store's own scope: a screen going away (rotation, backgrounding) can't cut
+     * the write short. */
+    fun flushInBackground() {
+        scope.launch { flushPersistence() }
     }
 
     private fun persistenceState(): Pair<AppStateSnapshot, Map<ProviderKind, String>> {

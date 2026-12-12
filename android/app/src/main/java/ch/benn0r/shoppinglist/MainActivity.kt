@@ -33,7 +33,6 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import androidx.lifecycle.lifecycleScope
 import ch.benn0r.shoppinglist.data.AppStore
 import ch.benn0r.shoppinglist.data.CloudConfiguration
 import ch.benn0r.shoppinglist.data.EncryptedCredentialVault
@@ -50,7 +49,6 @@ import ch.benn0r.shoppinglist.ui.ShoppingScreen
 import ch.benn0r.shoppinglist.ui.ShoppingTheme
 import ch.benn0r.shoppinglist.ui.exposeTestTags
 import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.launch
 import java.io.File
 
 class ShoppingListApplication : Application() {
@@ -109,8 +107,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
-        val store = app.store
-        lifecycleScope.launch { store.flushPersistence() }
+        app.store.flushInBackground()
     }
 }
 
