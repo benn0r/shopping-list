@@ -317,6 +317,8 @@
     <string name="this_list_no_longer_exists">Deze lijst bestaat niet meer.</string>
     <string name="this_item_is_no_longer_on_the_list">Dit artikel staat niet meer op de lijst.</string>
     <string name="the_last_list_can_t_be_deleted">De laatste lijst kan niet worden verwijderd.</string>
+    <string name="your_list_is_empty">Je lijst is leeg</string>
+    <string name="add_items_below_or_scan_a_barcode">Voeg hieronder artikelen toe of scan een barcode.</string>
     <string name="continue_with_google">Doorgaan met Google</string>
     <string name="google_account">Google-account</string>
     <string name="google_sign_in_did_not_return_a_usable_account">Inloggen met Google gaf geen bruikbaar account terug.</string>

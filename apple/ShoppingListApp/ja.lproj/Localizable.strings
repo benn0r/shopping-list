@@ -318,3 +318,5 @@
 "This list no longer exists." = "このリストはもうありません。";
 "This item is no longer on the list." = "この品目はもうリストにありません。";
 "The last list can't be deleted." = "最後のリストは削除できません。";
+"Your list is empty" = "リストは空です";
+"Add items below or scan a barcode." = "下で品目を追加するか、バーコードをスキャンしてください。";

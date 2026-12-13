@@ -318,3 +318,5 @@
 "This list no longer exists." = "Esta lista ya no existe.";
 "This item is no longer on the list." = "Este artículo ya no está en la lista.";
 "The last list can't be deleted." = "La última lista no se puede eliminar.";
+"Your list is empty" = "Tu lista está vacía";
+"Add items below or scan a barcode." = "Añade artículos abajo o escanea un código de barras.";

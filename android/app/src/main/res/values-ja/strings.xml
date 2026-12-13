@@ -317,6 +317,8 @@
     <string name="this_list_no_longer_exists">このリストはもうありません。</string>
     <string name="this_item_is_no_longer_on_the_list">この品目はもうリストにありません。</string>
     <string name="the_last_list_can_t_be_deleted">最後のリストは削除できません。</string>
+    <string name="your_list_is_empty">リストは空です</string>
+    <string name="add_items_below_or_scan_a_barcode">下で品目を追加するか、バーコードをスキャンしてください。</string>
     <string name="continue_with_google">Googleで続ける</string>
     <string name="google_account">Googleアカウント</string>
     <string name="google_sign_in_did_not_return_a_usable_account">Googleでのサインインで使用できるアカウントが返されませんでした。</string>

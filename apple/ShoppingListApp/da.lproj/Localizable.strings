@@ -318,3 +318,5 @@
 "This list no longer exists." = "Denne liste findes ikke længere.";
 "This item is no longer on the list." = "Denne vare er ikke længere på listen.";
 "The last list can't be deleted." = "Den sidste liste kan ikke slettes.";
+"Your list is empty" = "Din liste er tom";
+"Add items below or scan a barcode." = "Tilføj varer nedenfor, eller scan en stregkode.";

@@ -94,7 +94,11 @@ struct MacListView: View {
   @ViewBuilder private var content: some View {
     if items.isEmpty {
       ContentUnavailableView {
-        Label("No Items", systemImage: "cart")
+        VStack(spacing: 10) {
+          Image("EmptyList").resizable().scaledToFit().frame(height: 150)
+            .accessibilityHidden(true)
+          Text("No Items")
+        }
       } description: {
         Text("Type in the Add Item field in the toolbar and press Return.")
       } actions: {

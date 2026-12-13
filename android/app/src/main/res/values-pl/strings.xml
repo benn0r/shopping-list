@@ -317,6 +317,8 @@
     <string name="this_list_no_longer_exists">Ta lista już nie istnieje.</string>
     <string name="this_item_is_no_longer_on_the_list">Tego produktu nie ma już na liście.</string>
     <string name="the_last_list_can_t_be_deleted">Ostatniej listy nie można usunąć.</string>
+    <string name="your_list_is_empty">Twoja lista jest pusta</string>
+    <string name="add_items_below_or_scan_a_barcode">Dodaj produkty poniżej lub zeskanuj kod kreskowy.</string>
     <string name="continue_with_google">Kontynuuj z Google</string>
     <string name="google_account">Konto Google</string>
     <string name="google_sign_in_did_not_return_a_usable_account">Logowanie przez Google nie zwróciło użytecznego konta.</string>

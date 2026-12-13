@@ -315,6 +315,8 @@
  "This list no longer exists.": "this_list_no_longer_exists",
  "This item is no longer on the list.": "this_item_is_no_longer_on_the_list",
  "The last list can't be deleted.": "the_last_list_can_t_be_deleted",
+ "Your list is empty": "your_list_is_empty",
+ "Add items below or scan a barcode.": "add_items_below_or_scan_a_barcode",
  "Continue with Google": "continue_with_google",
  "Google account": "google_account",
  "Google sign-in did not return a usable account.": "google_sign_in_did_not_return_a_usable_account",

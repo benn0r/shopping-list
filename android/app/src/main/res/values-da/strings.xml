@@ -317,6 +317,8 @@
     <string name="this_list_no_longer_exists">Denne liste findes ikke længere.</string>
     <string name="this_item_is_no_longer_on_the_list">Denne vare er ikke længere på listen.</string>
     <string name="the_last_list_can_t_be_deleted">Den sidste liste kan ikke slettes.</string>
+    <string name="your_list_is_empty">Din liste er tom</string>
+    <string name="add_items_below_or_scan_a_barcode">Tilføj varer nedenfor, eller scan en stregkode.</string>
     <string name="continue_with_google">Fortsæt med Google</string>
     <string name="google_account">Google-konto</string>
     <string name="google_sign_in_did_not_return_a_usable_account">Login med Google returnerede ikke en brugbar konto.</string>

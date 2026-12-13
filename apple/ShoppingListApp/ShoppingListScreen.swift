@@ -13,14 +13,18 @@ struct ShoppingListScreen: View {
   var body: some View {
     NavigationStack {
       ScrollView {
-        ItemCollection(
-          items: store.activeItems, mode: store.viewMode,
-          showCategoryLabels: store.showCategoryLabels,
-          details: store.oneTapShopping ? { selectedItem = $0 } : nil
-        ) { item in
-          if store.oneTapShopping { checkOff(item) } else { selectedItem = item }
+        if store.activeItems.isEmpty {
+          EmptyListView().containerRelativeFrame(.vertical)
+        } else {
+          ItemCollection(
+            items: store.activeItems, mode: store.viewMode,
+            showCategoryLabels: store.showCategoryLabels,
+            details: store.oneTapShopping ? { selectedItem = $0 } : nil
+          ) { item in
+            if store.oneTapShopping { checkOff(item) } else { selectedItem = item }
+          }
+          .padding(.horizontal, 16)
         }
-        .padding(.horizontal, 16)
       }
       .scrollDismissesKeyboard(.interactively)
       .refreshable { await store.sync() }
@@ -624,4 +628,24 @@ private final class ScannerViewController: UIViewController {
 private struct PendingIconPoll: Equatable {
   let listID: UUID
   let pending: Bool
+}
+
+/// Shown instead of the items when the list is empty: the tote bag from the start-up artwork and
+/// where to add the first item.
+struct EmptyListView: View {
+  var body: some View {
+    VStack(spacing: 10) {
+      Image("EmptyList")
+        .resizable().scaledToFit().frame(height: 170)
+        .accessibilityHidden(true)
+        .padding(.bottom, 6)
+      Text("Your list is empty").font(.title3.bold())
+      Text("Add items below or scan a barcode.")
+        .font(.subheadline).foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+    }
+    .padding(.horizontal, 32)
+    .accessibilityElement(children: .combine)
+    .accessibilityIdentifier("empty-list")
+  }
 }

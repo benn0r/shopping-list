@@ -318,3 +318,5 @@
 "This list no longer exists." = "Tätä listaa ei ole enää.";
 "This item is no longer on the list." = "Tämä tuote ei ole enää listalla.";
 "The last list can't be deleted." = "Viimeistä listaa ei voi poistaa.";
+"Your list is empty" = "Listasi on tyhjä";
+"Add items below or scan a barcode." = "Lisää tuotteita alta tai skannaa viivakoodi.";

@@ -318,3 +318,5 @@
 "This list no longer exists." = "Den här listan finns inte längre.";
 "This item is no longer on the list." = "Den här varan finns inte längre på listan.";
 "The last list can't be deleted." = "Den sista listan kan inte raderas.";
+"Your list is empty" = "Din lista är tom";
+"Add items below or scan a barcode." = "Lägg till varor nedan eller skanna en streckkod.";

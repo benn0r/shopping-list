@@ -314,3 +314,5 @@
 "This list no longer exists." = "Ovaj popis više ne postoji.";
 "This item is no longer on the list." = "Ovaj artikl više nije na popisu.";
 "The last list can't be deleted." = "Zadnji popis ne može se izbrisati.";
+"Your list is empty" = "Tvoj popis je prazan";
+"Add items below or scan a barcode." = "Dodaj artikle ispod ili skeniraj barkod.";

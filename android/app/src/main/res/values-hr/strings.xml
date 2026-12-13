@@ -317,6 +317,8 @@
     <string name="this_list_no_longer_exists">Ovaj popis više ne postoji.</string>
     <string name="this_item_is_no_longer_on_the_list">Ovaj artikl više nije na popisu.</string>
     <string name="the_last_list_can_t_be_deleted">Zadnji popis ne može se izbrisati.</string>
+    <string name="your_list_is_empty">Tvoj popis je prazan</string>
+    <string name="add_items_below_or_scan_a_barcode">Dodaj artikle ispod ili skeniraj barkod.</string>
     <string name="continue_with_google">Nastavi s Googleom</string>
     <string name="google_account">Google račun</string>
     <string name="google_sign_in_did_not_return_a_usable_account">Prijava s Googleom nije vratila upotrebljiv račun.</string>

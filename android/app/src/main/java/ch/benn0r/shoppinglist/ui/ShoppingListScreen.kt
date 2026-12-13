@@ -73,6 +73,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.Image
 import ch.benn0r.shoppinglist.DebugOptions
 import ch.benn0r.shoppinglist.R
 import ch.benn0r.shoppinglist.catalog.GroceryCategoryCatalog
@@ -207,6 +212,10 @@ fun ShoppingListScreen(store: AppStore, modifier: Modifier = Modifier) {
             },
             modifier = Modifier.padding(padding).fillMaxSize(),
         ) {
+            if (store.activeItems.isEmpty()) {
+                EmptyList()
+                return@PullToRefreshBox
+            }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(GRID_COLUMNS),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
@@ -232,6 +241,31 @@ fun ShoppingListScreen(store: AppStore, modifier: Modifier = Modifier) {
             title = { Text(stringResource(R.string.error)) },
             text = { Text(message) },
             confirmButton = { TextButton(onClick = { store.errorMessage = null }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+}
+
+/** Shown instead of the items when the list is empty: the tote bag from the start-up artwork. */
+@Composable
+private fun EmptyList() {
+    // Scrollable so pull to refresh still works on an empty list.
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp)
+            .testTag("empty-list"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Image(
+            painterResource(R.drawable.empty_list), contentDescription = null,
+            modifier = Modifier.height(170.dp).padding(bottom = 16.dp),
+        )
+        Text(stringResource(R.string.your_list_is_empty), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.add_items_below_or_scan_a_barcode),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
         )
     }
 }

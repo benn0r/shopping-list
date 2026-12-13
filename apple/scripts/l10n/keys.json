@@ -314,5 +314,7 @@
  "Deleted %@.",
  "This list no longer exists.",
  "This item is no longer on the list.",
- "The last list can't be deleted."
+ "The last list can't be deleted.",
+ "Your list is empty",
+ "Add items below or scan a barcode."
 ]
