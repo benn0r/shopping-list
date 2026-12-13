@@ -43,8 +43,27 @@ android {
         generateLocaleConfig = true
     }
 
+    // The upload key for Google Play (Play App Signing re-signs for users). It lives outside the
+    // repository: ANDROID_UPLOAD_KEYSTORE_PROPERTIES points at a properties file with storeFile,
+    // storePassword, keyAlias and keyPassword (default ~/.android-keys/shopping-list-upload.properties).
+    val uploadProperties = file(
+        setting("ANDROID_UPLOAD_KEYSTORE_PROPERTIES", "${System.getProperty("user.home")}/.android-keys/shopping-list-upload.properties"),
+    )
+    if (uploadProperties.exists()) {
+        val upload = Properties().apply { uploadProperties.reader().use { load(it) } }
+        signingConfigs {
+            create("upload") {
+                storeFile = file(upload.getProperty("storeFile"))
+                storePassword = upload.getProperty("storePassword")
+                keyAlias = upload.getProperty("keyAlias")
+                keyPassword = upload.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
