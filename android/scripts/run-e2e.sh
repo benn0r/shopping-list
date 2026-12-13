@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home}"
 export ANDROID_HOME="${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}"
 ADB="$ANDROID_HOME/platform-tools/adb"
-AVD="${ANDROID_AVD:-ShoppingList}"
+AVD="${ANDROID_AVD:-ShoppingList37}"
 command -v maestro >/dev/null 2>&1 || { echo "Maestro is required: brew install maestro" >&2; exit 1; }
 node ../mocks/provider-server.mjs --port "${MOCK_PORT:-8787}" &
 MOCK_PID=$!

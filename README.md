@@ -117,6 +117,9 @@ apps share one source of truth.
 - A JDK: `brew install openjdk`
 - The Android SDK: `brew install --cask android-commandlinetools`, then
   `sdkmanager "platforms;android-37.2" "build-tools;36.0.0" "platform-tools" "emulator"`
+- An Android 17 emulator named `ShoppingList37` (the end-to-end script's default; `ANDROID_AVD`
+  picks another): `sdkmanager "system-images;android-37.2;google_apis_ps16k;arm64-v8a"`, then
+  `avdmanager create avd -n ShoppingList37 -k "system-images;android-37.2;google_apis_ps16k;arm64-v8a" -d pixel_8`
 - [Maestro](https://maestro.mobile.dev/) for end-to-end tests: `brew install maestro`
 
 `GOOGLE_WEB_CLIENT_ID` in `.env` is the OAuth client the Cloud server accepts Google ID tokens for;

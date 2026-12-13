@@ -3,6 +3,7 @@ package ch.benn0r.shoppinglist
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -41,6 +42,7 @@ import ch.benn0r.shoppinglist.data.MemoryCredentialVault
 import ch.benn0r.shoppinglist.data.ProductLookup
 import ch.benn0r.shoppinglist.data.ProductMetadataCache
 import ch.benn0r.shoppinglist.model.AppLanguage
+import ch.benn0r.shoppinglist.ui.IntroOverlay
 import ch.benn0r.shoppinglist.ui.JoinHouseholdSheet
 import ch.benn0r.shoppinglist.ui.ModeChoiceScreen
 import ch.benn0r.shoppinglist.ui.SettingsScreen
@@ -80,6 +82,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The intro starts exactly where the start screen ends: drop it at once instead of the
+        // system cross-fade, which would dim the icon for a moment.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener { it.remove() }
         enableEdgeToEdge()
         if (BuildConfig.DEBUG) DebugOptions.apply(intent)
         app.setUp(demo = DebugOptions.demo)
@@ -89,6 +94,9 @@ class MainActivity : AppCompatActivity() {
             ShoppingTheme {
                 Box(Modifier.exposeTestTags()) {
                     AppRoot(store, pendingInvite) { pendingInvite = null }
+                    // Once per fresh start (not after rotation); demo screenshots skip it.
+                    var intro by rememberSaveable { mutableStateOf(!DebugOptions.demo) }
+                    if (intro) IntroOverlay { intro = false }
                 }
             }
         }
