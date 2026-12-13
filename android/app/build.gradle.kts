@@ -25,7 +25,8 @@ android {
         applicationId = "ch.benn0r.shoppinglist"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
+        // Google Play needs a higher versionCode for every upload: CI passes its run number.
+        versionCode = setting("ANDROID_VERSION_CODE", "1").toInt()
         versionName = "1.0"
         buildConfigField("String", "BRING_API_KEY", "\"${setting("BRING_API_KEY")}\"")
         buildConfigField(

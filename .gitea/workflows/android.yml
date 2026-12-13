@@ -57,3 +57,41 @@ jobs:
       - name: Install Maestro
         run: command -v maestro || brew install maestro
       - run: bash scripts/run-e2e.sh
+
+  # The signed bundle for Google Play, from main only. The runner is this Mac, so the upload key
+  # and the release settings come from ~/.android-keys (never from the repository):
+  #   shopping-list-upload.jks + .properties  the upload key (see app/build.gradle.kts)
+  #   shopping-list-release.env               BRING_API_KEY and GOOGLE_WEB_CLIENT_ID
+  release:
+    if: gitea.event_name == 'push' && gitea.ref == 'refs/heads/main'
+    needs: build
+    runs-on: macos
+    env:
+      ANDROID_VERSION_CODE: ${{ gitea.run_number }}
+      # Upload key certificate (keytool -list -keystore ~/.android-keys/shopping-list-upload.jks).
+      UPLOAD_CERT_SHA256: "99:B2:D5:33:C3:0F:6E:C6:6B:F0:1B:D6:2C:0B:70:7E:96:C7:89:C2:FE:1E:2E:23:83:BD:FC:DB:51:73:4F:06"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the signed bundle and APK
+        run: |
+          set -a
+          . "$HOME/.android-keys/shopping-list-release.env"
+          set +a
+          test -n "$BRING_API_KEY" && test -n "$GOOGLE_WEB_CLIENT_ID"
+          ./gradlew bundleRelease assembleRelease --console=plain
+      - name: Signed with the upload key
+        run: |
+          keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab \
+            | grep -q "SHA256: $UPLOAD_CERT_SHA256" || { echo "The bundle is not signed with the upload key" >&2; exit 1; }
+          # APKs use signature scheme v2/v3, which only apksigner reads.
+          digest=$(echo "$UPLOAD_CERT_SHA256" | tr -d : | tr A-F a-f)
+          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk 2>/dev/null \
+            | grep -q "SHA-256 digest: $digest" || { echo "The APK is not signed with the upload key" >&2; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release-${{ gitea.run_number }}
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
