@@ -120,7 +120,7 @@ fun IntroOverlay(onFinished: () -> Unit) {
         ) {
             Image(painterResource(R.drawable.ic_splash), contentDescription = null, modifier = Modifier.requiredSize(240.dp))
             // A scan line sweeping once over the barcode in the cart.
-            Canvas(Modifier.size(96.dp, 90.dp)) {
+            Canvas(Modifier.size(88.dp, 82.dp)) {
                 val y = size.height * scan.value
                 val glow = sin(PI * scan.value).toFloat()
                 drawLine(
